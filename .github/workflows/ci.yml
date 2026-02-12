@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t hello-devops:ci .
+
+      - name: Run container test
+        run: |
+          docker run -d -p 8080:8080 hello-devops:ci
+          sleep 5
+          curl http://localhost:8080
